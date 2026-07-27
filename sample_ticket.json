@@ -1,0 +1,23 @@
+{
+  "ticket_id": "PROJ-482",
+  "summary": "Allow users to reset password via email OTP",
+  "issue_type": "Story",
+  "priority": "High",
+  "reporter": "Anita Rao",
+  "assignee": "Utkarsh",
+  "sprint": "Sprint 24",
+  "fix_version": "v2.4.0",
+  "components": ["Auth Service", "Notification Service"],
+  "labels": ["auth", "security"],
+  "description": "Currently users can only reset their password via a reset link sent to email. This ticket adds an alternate flow using a 6-digit OTP sent to the registered email, valid for 10 minutes, with a max of 5 attempts before lockout.",
+  "acceptance_criteria": [
+    "Given a registered email, when the user requests OTP-based reset, then a 6-digit OTP is emailed within 30 seconds.",
+    "Given a valid OTP entered within 10 minutes, when submitted with a new password, then the password is updated and a confirmation email is sent.",
+    "Given 5 incorrect OTP attempts, when the 6th attempt is made, then the account is locked for OTP reset for 15 minutes.",
+    "Given an OTP older than 10 minutes, when submitted, then the system rejects it and prompts the user to request a new one."
+  ],
+  "test_environment": "Staging (QA build), Chrome/Firefox latest, mail-catcher for OTP email verification",
+  "test_lead": "Priya Menon",
+  "testers": ["Utkarsh", "Rahul K"],
+  "additional_notes": "Coordinate with Notification Service team since OTP delivery depends on their email queue."
+}
